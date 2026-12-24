@@ -92,8 +92,11 @@ jobs:
           ref: ${{ steps.pr.outputs.ref }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      # No setup-dotnet: the runner image's preinstalled .NET 10 SDK suffices
-      # for tool restore + XAML Styler.
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
       - name: Restore dotnet tools
         run: dotnet tool restore
 

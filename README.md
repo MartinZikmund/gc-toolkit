@@ -39,15 +39,15 @@ dotnet tool restore
 ```bash
 cd src/GcToolkit
 # Windows (requires Windows + WinAppSDK / Windows SDK)
-dotnet build -f net10.0-windows10.0.26100
-dotnet run -f net10.0-windows10.0.26100
+dotnet build -f net11.0-windows10.0.26100
+dotnet run -f net11.0-windows10.0.26100
 
 # Cross-platform desktop (macOS, Linux, Windows)
-dotnet build -f net10.0-desktop
-dotnet run -f net10.0-desktop
+dotnet build -f net11.0-desktop
+dotnet run -f net11.0-desktop
 ```
 
-Swap the target framework (`net10.0-android`, `net10.0-ios`, `net10.0-browserwasm`) to build for other platforms.
+Swap the target framework (`net11.0-android`, `net11.0-ios`, `net11.0-browserwasm`) to build for other platforms.
 
 ## XAML Styler
 

@@ -1,3 +1,4 @@
+using System.Globalization;
 using GcToolkit.Core.Alphabets;
 
 namespace GcToolkit.Core.Tests.Alphabets;
@@ -123,7 +124,7 @@ public class ResistorCodeTests
     [DataRow(2200000.0, "2.2 MΩ")]
     [DataRow(1000000000.0, "1 GΩ")]
     public void FormatResistance_UsesSiPrefix(double ohms, string expected)
-        => Assert.AreEqual(expected, ResistorCode.FormatResistance((decimal)ohms));
+        => Assert.AreEqual(expected, ResistorCode.FormatResistance(ToDecimal(ohms)));
 
     // ---- Encode ----
 
@@ -157,6 +158,19 @@ public class ResistorCodeTests
         Assert.IsTrue(result.Success);
         CollectionAssert.AreEqual(
             new[] { ResistorColor.Green, ResistorColor.Blue, ResistorColor.Black, ResistorColor.Brown, ResistorColor.Brown },
+            result.Bands!.ToArray());
+    }
+
+    [TestMethod]
+    [DataRow("4.7", ResistorColor.Gold)]
+    [DataRow("0.47", ResistorColor.Silver)]
+    public void Encode_BelowTenOhms_UsesFractionalMultiplier(string ohms, ResistorColor multiplier)
+    {
+        var result = _codec.Encode(decimal.Parse(ohms, CultureInfo.InvariantCulture), ResistorBandCount.Four, tolerancePercent: 5m);
+
+        Assert.IsTrue(result.Success);
+        CollectionAssert.AreEqual(
+            new[] { ResistorColor.Yellow, ResistorColor.Violet, multiplier, ResistorColor.Gold },
             result.Bands!.ToArray());
     }
 
@@ -266,7 +280,7 @@ public class ResistorCodeTests
     [DataRow(ResistorColor.Silver, 10.0)]
     [DataRow(ResistorColor.None, 20.0)]
     public void ToleranceValue_MatchesStandardTable(ResistorColor color, double tolerance)
-        => Assert.AreEqual((decimal)tolerance, ResistorCode.ToleranceValue(color));
+        => Assert.AreEqual(ToDecimal(tolerance), ResistorCode.ToleranceValue(color));
 
     [TestMethod]
     [DataRow(ResistorColor.Black, 250)]
@@ -289,5 +303,9 @@ public class ResistorCodeTests
     [DataRow(ResistorColor.Green, 100000.0)]
     [DataRow(ResistorColor.White, 1000000000.0)]
     public void MultiplierValue_MatchesStandardTable(ResistorColor color, double multiplier)
-        => Assert.AreEqual((decimal)multiplier, ResistorCode.MultiplierValue(color));
+        => Assert.AreEqual(ToDecimal(multiplier), ResistorCode.MultiplierValue(color));
+
+    // Attributes can't hold decimals, and since .NET 11 a cast keeps the double's binary error (0.1 -> 0.1000000000000000055…).
+    private static decimal ToDecimal(double value)
+        => decimal.Parse(value.ToString(CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture);
 }

@@ -403,7 +403,7 @@ public sealed class ResistorCode
     {
         var target = exponent switch
         {
-            < 0 => (decimal)Math.Pow(10, exponent),
+            < 0 => 1m / Pow10(-exponent),
             _ => Pow10(exponent),
         };
 

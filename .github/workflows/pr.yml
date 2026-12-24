@@ -42,8 +42,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { label: desktop,   os: ubuntu-latest,  tfm: net10.0-desktop }
-          - { label: WinAppSDK, os: windows-latest, tfm: net10.0-windows10.0.26100 }
+          - { label: desktop,   os: ubuntu-latest,  tfm: net11.0-desktop }
+          - { label: WinAppSDK, os: windows-latest, tfm: net11.0-windows10.0.26100 }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -64,9 +64,12 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nuget-
 
-      # No setup-dotnet: global.json doesn't pin an SDK version and the runner
-      # images preinstall a matching stable .NET 10 SDK.
-      #
+      # global.json asks for .NET 11, which the runner images may not have.
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
       # SingleTargetFramework collapses TargetFrameworks to this one TFM. Without it,
       # the implicit restore evaluates EVERY TFM (android/ios/wasm) and `dotnet build`
       # fails (NETSDK1147) demanding workloads no smoke leg installs — `-f` alone only
@@ -75,9 +78,9 @@ jobs:
         run: dotnet build ${{ env.PROJECT_FILE }} -p:SingleTargetFramework=${{ matrix.tfm }} -c Debug
 
       # MTP runner — don't pass VSTest-only flags like --nologo.
-      # Collapse GcToolkit.Core (referenced by the tests) to net10.0 for the same reason.
+      # Collapse GcToolkit.Core (referenced by the tests) to net11.0 for the same reason.
       - name: Run unit tests
         if: matrix.label == 'desktop'
         run: |
-          dotnet test tests/GcToolkit.Core.Tests/GcToolkit.Core.Tests.csproj -p:SingleTargetFramework=net10.0
+          dotnet test tests/GcToolkit.Core.Tests/GcToolkit.Core.Tests.csproj -p:SingleTargetFramework=net11.0
           dotnet test tests/GcToolkit.SourceGenerators.Tests/GcToolkit.SourceGenerators.Tests.csproj

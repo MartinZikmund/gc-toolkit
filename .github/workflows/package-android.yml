@@ -13,11 +13,11 @@ on:
 env:
   # App Configuration
   APP_NAME: GcToolkit
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
   SOLUTION_FILE: src/GcToolkit.slnx
   PROJECT_PATH: src/GcToolkit
   PROJECT_FILE: src/GcToolkit/GcToolkit.csproj
-  ANDROID_TARGET_FRAMEWORK: net10.0-android
+  ANDROID_TARGET_FRAMEWORK: net11.0-android
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -63,6 +63,13 @@ jobs:
           key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.sln*', '**/*.csproj', '**/Directory.Build.props', '**/Directory.Packages.props', '**/global.json') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
+
+      # .NET 11 for Android needs JDK 21 or later.
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '21'
 
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v5

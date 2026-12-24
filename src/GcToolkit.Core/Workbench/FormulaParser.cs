@@ -1,4 +1,5 @@
 using System.Globalization;
+using GcToolkit.Core.Numbers;
 
 namespace GcToolkit.Core.Workbench;
 
@@ -107,7 +108,7 @@ internal sealed class BinaryNode(char op, FormulaNode left, FormulaNode right, i
             throw OutOfRange();
         }
 
-        return (decimal)value;
+        return DecimalConversion.FromDouble(value);
     }
 
     private FormulaException DivisionByZero() => new(FormulaErrorKind.DivisionByZero, "Division by zero.", Position);
@@ -162,7 +163,7 @@ internal sealed record FormulaFunction(int MinArguments, int MaxArguments, Func<
             ["ics"] = digitalRoot,
             ["len"] = new(1, 1, a => Digits(a[0]).Length),
             ["abs"] = new(1, 1, a => Math.Abs(a[0])),
-            ["sqrt"] = new(1, 1, a => a[0] < 0 ? null : (decimal)Math.Sqrt((double)a[0])),
+            ["sqrt"] = new(1, 1, a => a[0] < 0 ? null : DecimalConversion.FromDouble(Math.Sqrt((double)a[0]))),
             ["floor"] = new(1, 1, a => Math.Floor(a[0])),
             ["ceil"] = new(1, 1, a => Math.Ceiling(a[0])),
             ["round"] = new(1, 1, a => Math.Round(a[0], MidpointRounding.AwayFromZero)),

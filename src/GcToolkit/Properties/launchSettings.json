@@ -27,13 +27,13 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
-    // Packaged is listed first so `dotnet run -f net10.0-windows10.0.26100` defaults to it.
+    // Packaged is listed first so `dotnet run -f net11.0-windows10.0.26100` defaults to it.
     "GC Toolkit (WinAppSDK Packaged)": {
       "commandName": "MsixPackage",
       "compatibleTargetFramework": "windows"
     },
     // Unpackaged run for the WinAppSDK head. Explicit opt-in: select it and build unpackaged with
-    // `dotnet run -f net10.0-windows10.0.26100 -p:WindowsPackageType=None --launch-profile "GC Toolkit (WinAppSDK Unpackaged)"`.
+    // `dotnet run -f net11.0-windows10.0.26100 -p:WindowsPackageType=None --launch-profile "GC Toolkit (WinAppSDK Unpackaged)"`.
     "GC Toolkit (WinAppSDK Unpackaged)": {
       "commandName": "Project",
       "compatibleTargetFramework": "windows"
@@ -44,7 +44,7 @@
     },
     "GC Toolkit (Desktop WSL2)": {
       "commandName": "WSL2",
-      "commandLineArgs": "{ProjectDir}/bin/Debug/net10.0-desktop/GcToolkit.dll",
+      "commandLineArgs": "{ProjectDir}/bin/Debug/net11.0-desktop/GcToolkit.dll",
       "distributionName": "",
       "compatibleTargetFramework": "desktop"
     }

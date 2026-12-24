@@ -57,7 +57,12 @@ jobs:
           fetch-depth: 0
           ref: ${{ github.event.workflow_run.head_sha }}
 
-      # No setup-dotnet: the preinstalled .NET 10 SDK is enough to run nbgv.
+      - name: Setup .NET SDK
+        if: steps.gate.outputs.skip != 'true'
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
       - name: Install nbgv
         if: steps.gate.outputs.skip != 'true'
         run: dotnet tool install -g nbgv

@@ -36,11 +36,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { label: desktop,   os: ubuntu-latest,  tfm: net10.0-desktop,           workload: '' }
-          - { label: wasm,      os: ubuntu-latest,  tfm: net10.0-browserwasm,       workload: wasm-tools }
-          - { label: android,   os: ubuntu-latest,  tfm: net10.0-android,           workload: android }
-          - { label: WinAppSDK, os: windows-latest, tfm: net10.0-windows10.0.26100, workload: '' }
-          - { label: iOS,       os: xcode-27,       tfm: net10.0-ios,               workload: ios,                  args: '-p:UseInterpreter=true' }
+          - { label: desktop,   os: ubuntu-latest,  tfm: net11.0-desktop,           workload: '' }
+          - { label: wasm,      os: ubuntu-latest,  tfm: net11.0-browserwasm,       workload: wasm-tools }
+          - { label: android,   os: ubuntu-latest,  tfm: net11.0-android,           workload: android }
+          - { label: WinAppSDK, os: windows-latest, tfm: net11.0-windows10.0.26100, workload: '' }
+          - { label: iOS,       os: xcode-27,       tfm: net11.0-ios,               workload: ios,                  args: '-p:UseInterpreter=true' }
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -57,6 +57,19 @@ jobs:
           key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.sln*', '**/*.csproj', '**/Directory.Build.props', '**/Directory.Packages.props', '**/global.json') }}
           restore-keys: |
             ${{ runner.os }}-nuget-
+
+      # .NET 11 for Android needs JDK 21 or later.
+      - name: Setup Java
+        if: matrix.label == 'android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '21'
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
 
       # Install only this target's workload — `workload restore` would pull the
       # union of all five heads' workloads onto a runner that builds just one.
@@ -87,12 +100,12 @@ jobs:
         run: dotnet build ${{ env.PROJECT_FILE }} -p:SingleTargetFramework=${{ matrix.tfm }} -c Release ${{ matrix.args }}
 
       # MTP runner — don't pass VSTest-only flags like --nologo.
-      # Collapse GcToolkit.Core (referenced by the tests) to net10.0 so restore
+      # Collapse GcToolkit.Core (referenced by the tests) to net11.0 so restore
       # doesn't wander into the other platforms' workloads.
       - name: Run unit tests
         if: matrix.label == 'desktop'
         run: |
-          dotnet test tests/GcToolkit.Core.Tests/GcToolkit.Core.Tests.csproj -p:SingleTargetFramework=net10.0
+          dotnet test tests/GcToolkit.Core.Tests/GcToolkit.Core.Tests.csproj -p:SingleTargetFramework=net11.0
           dotnet test tests/GcToolkit.SourceGenerators.Tests/GcToolkit.SourceGenerators.Tests.csproj
 
       # One save per runner.os so the parallel Linux legs don't race to compress the

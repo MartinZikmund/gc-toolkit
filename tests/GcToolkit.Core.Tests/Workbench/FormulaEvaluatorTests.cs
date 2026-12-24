@@ -1,3 +1,4 @@
+using System.Globalization;
 using GcToolkit.Core.Workbench;
 
 namespace GcToolkit.Core.Tests.Workbench;
@@ -5,6 +6,10 @@ namespace GcToolkit.Core.Tests.Workbench;
 [TestClass]
 public class FormulaEvaluatorTests
 {
+    // Attributes can't hold decimals, and since .NET 11 a cast keeps the double's binary error (0.1 -> 0.1000000000000000055…).
+    private static decimal ToDecimal(double value)
+        => decimal.Parse(value.ToString(CultureInfo.InvariantCulture), NumberStyles.Float, CultureInfo.InvariantCulture);
+
     private static decimal Eval(string expression, params (string Name, string Value)[] variables)
     {
         var result = FormulaEvaluator.Evaluate(expression, variables.ToDictionary(v => v.Name, v => v.Value));
@@ -55,7 +60,7 @@ public class FormulaEvaluatorTests
     [DataRow("6×7", 42)]
     [DataRow("9÷3", 3)]
     public void Evaluate_Arithmetic_FollowsPrecedence(string expression, double expected)
-        => Assert.AreEqual((decimal)expected, Eval(expression));
+        => Assert.AreEqual(ToDecimal(expected), Eval(expression));
 
     [TestMethod]
     public void Evaluate_Variables_AreCaseInsensitive()
@@ -87,7 +92,17 @@ public class FormulaEvaluatorTests
     [DataRow("max(4, 2, 9)", 9)]
     [DataRow("len(2024)", 4)]
     public void Evaluate_Functions_ReturnExpectedValue(string expression, double expected)
-        => Assert.AreEqual((decimal)expected, Eval(expression, ("A", "19"), ("B", "3")));
+        => Assert.AreEqual(ToDecimal(expected), Eval(expression, ("A", "19"), ("B", "3")));
+
+    [TestMethod]
+    [DataRow("sqrt(0.01)", "0.1")]
+    [DataRow("0.01^0.5", "0.1")]
+    [DataRow("sqrt(2)", "1.4142135623731")]
+    [DataRow("2^0.5", "1.4142135623731")]
+    [DataRow("cs(sqrt(2))", "43")]
+    [DataRow("len(sqrt(2))", "14")]
+    public void Evaluate_IrrationalResults_KeepFifteenSignificantDigits(string expression, string expected)
+        => Assert.AreEqual(decimal.Parse(expected, CultureInfo.InvariantCulture), Eval(expression));
 
     [TestMethod]
     public void Evaluate_DivisionByZero_ReportsErrorWithPosition()

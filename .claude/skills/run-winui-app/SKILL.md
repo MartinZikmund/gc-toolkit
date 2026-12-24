@@ -30,7 +30,7 @@ page, a bug fix — or when the user asks to click around, screenshot, or inspec
 
 ## Prerequisites (usually already satisfied)
 
-- .NET 10 SDK (`dotnet --version` → 10.x). The repo's `global.json` pins the Uno SDK.
+- .NET 11 SDK (`dotnet --version` → 11.x). The repo's `global.json` pins the Uno SDK.
 - `winapp` CLI: `winapp --version` should print `0.3.x` or newer. If missing:
   `winget install Microsoft.WinAppCli` (or `npm install -g @microsoft/winappcli`).
 - No extra NuGet package is needed for the loose layout — `Uno.Sdk` already emits a packaged
@@ -46,7 +46,7 @@ paths** (`D:\...`), never bash `/d/...` paths.
 ### 1. Find the WinUI target framework
 
 It is the `*-windows*` entry in `<TargetFrameworks>` of `src/GcToolkit/GcToolkit.csproj`
-(currently `net10.0-windows10.0.26100`, but read it from the csproj in case it has bumped). Call
+(currently `net11.0-windows10.0.26100`, but read it from the csproj in case it has bumped). Call
 it `$TFM` below. The output folder is `src/GcToolkit/bin/Debug/$TFM/` and the launchable exe is
 `GcToolkit.exe` (it matches the project/assembly name — note `RestartAgent.exe` also sits in
 that folder, which is why we disambiguate with `--exe` below).
@@ -54,12 +54,12 @@ that folder, which is why we disambiguate with `--exe` below).
 ### 2. Build the head
 
 ```powershell
-dotnet build src/GcToolkit/GcToolkit.csproj -p:SingleTargetFramework=net10.0-windows10.0.26100 -c Debug
+dotnet build src/GcToolkit/GcToolkit.csproj -p:SingleTargetFramework=net11.0-windows10.0.26100 -c Debug
 ```
 
 `-p:SingleTargetFramework=` collapses the multi-target projects to just Windows for **restore and
 build**, so the build is faster and needs no android/ios/wasm workloads. A bare `-f
-net10.0-windows10.0.26100` builds the same head but its restore still evaluates every other TFM and
+net11.0-windows10.0.26100` builds the same head but its restore still evaluates every other TFM and
 fails with `NETSDK1147` on a runner without those workloads (see AGENTS.md → "Build & test").
 
 `AppChannel` defaults to `Dev` (see `src/Directory.Build.props`), so the package identity
@@ -73,7 +73,7 @@ package, launches it, and **returns immediately** with the AUMID and PID, so you
 to automate or screenshot it:
 
 ```powershell
-$out = Join-Path (Get-Location) "src\GcToolkit\bin\Debug\net10.0-windows10.0.26100"   # from the repo root; swap the TFM if it bumped
+$out = Join-Path (Get-Location) "src\GcToolkit\bin\Debug\net11.0-windows10.0.26100"   # from the repo root; swap the TFM if it bumped
 winapp run $out --exe GcToolkit.exe --detach --json
 # -> { "AUMID": "dev.mzikmund.gctoolkit.dev_...!App", "ProcessId": 470772 }
 ```
@@ -86,10 +86,10 @@ chance exceptions; can't be combined with `--detach`).
 app closes, so don't use it when you need to run more commands afterward:
 
 ```powershell
-dotnet run --project src/GcToolkit/GcToolkit.csproj -f net10.0-windows10.0.26100 -p:SingleTargetFramework=net10.0-windows10.0.26100 -c Debug
+dotnet run --project src/GcToolkit/GcToolkit.csproj -f net11.0-windows10.0.26100 -p:SingleTargetFramework=net11.0-windows10.0.26100 -c Debug
 ```
 
-The `-f net10.0-windows10.0.26100` is **required**: `launchSettings.json` lists the WebAssembly
+The `-f net11.0-windows10.0.26100` is **required**: `launchSettings.json` lists the WebAssembly
 profile first, so a bare `dotnet run` would launch WASM. Passing the Windows TFM makes `dotnet
 run` auto-select the compatible `MsixPackage` profile and launch the packaged WinUI app. The added
 `-p:SingleTargetFramework=` keeps the implicit restore Windows-only (workload-free) — see step 2.

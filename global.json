@@ -1,12 +1,12 @@
 {
   "sdk": {
-    "version": "10.0.100",
+    "version": "11.0.100",
     "rollForward": "latestFeature",
     "allowPrerelease": false
   },
   "msbuild-sdks": {
-    "Uno.Sdk": "7.0.0-dev.175",
-    "MSTest.Sdk": "4.4.0"
+    "Uno.Sdk": "7.2.0-dev.6",
+    "MSTest.Sdk": "4.5.3"
   },
   "test": {
     "runner": "Microsoft.Testing.Platform"

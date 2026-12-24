@@ -60,7 +60,7 @@ from IIS/Azure hosting and is inert here.
 ## Local dry run
 
 ```bash
-dotnet publish src/GcToolkit/GcToolkit.csproj -c Release -f net10.0-browserwasm -p:SingleTargetFramework=net10.0-browserwasm
+dotnet publish src/GcToolkit/GcToolkit.csproj -c Release -f net11.0-browserwasm -p:SingleTargetFramework=net11.0-browserwasm
 npx wrangler dev          # serve the built output locally
 npx wrangler versions upload --dry-run
 ```

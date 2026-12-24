@@ -4,7 +4,7 @@ description: How to write and run tests in this app
 
 # Testing
 
-- Tests live in **`GcToolkit.Core.Tests`** (MSTest on **Microsoft.Testing.Platform**, `net10.0`). Keep testable logic in `GcToolkit.Core` so it can be covered without a UI head.
+- Tests live in **`GcToolkit.Core.Tests`** (MSTest on **Microsoft.Testing.Platform**, `net11.0`). Keep testable logic in `GcToolkit.Core` so it can be covered without a UI head.
 - **TDD:** write a failing test first, watch it fail, then implement until it passes.
 
 ## Running

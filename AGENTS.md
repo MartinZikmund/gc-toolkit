@@ -37,10 +37,10 @@ reference (PowerShell; the WinUI TFM is the `*-windows*` entry in
 
 ```powershell
 # 1. Build the Windows head (SingleTargetFramework keeps restore+build Windows-only & workload-free)
-dotnet build src/GcToolkit/GcToolkit.csproj -p:SingleTargetFramework=net10.0-windows10.0.26100 -c Debug
+dotnet build src/GcToolkit/GcToolkit.csproj -p:SingleTargetFramework=net11.0-windows10.0.26100 -c Debug
 
 # 2. Launch packaged + detached (returns AUMID + PID; stays non-blocking so you can automate)
-$out = Join-Path (Get-Location) "src\GcToolkit\bin\Debug\net10.0-windows10.0.26100"   # run from the repo root
+$out = Join-Path (Get-Location) "src\GcToolkit\bin\Debug\net11.0-windows10.0.26100"   # run from the repo root
 winapp run $out --exe GcToolkit.exe --detach --json
 
 # 3. Automate the live window (-a is the window TITLE, "GC Toolkit")
@@ -76,12 +76,12 @@ dotnet tool restore                                                  # once afte
 # Build ONE head, workload-free (preferred). SingleTargetFramework collapses the
 # multi-target projects to this TFM for restore AND build, so only that platform's
 # workload is needed. Plain `-f` does NOT do this — see the note below.
-dotnet build src/GcToolkit/GcToolkit.csproj -p:SingleTargetFramework=net10.0-desktop
-dotnet build src/GcToolkit/GcToolkit.csproj -p:SingleTargetFramework=net10.0-windows10.0.26100
+dotnet build src/GcToolkit/GcToolkit.csproj -p:SingleTargetFramework=net11.0-desktop
+dotnet build src/GcToolkit/GcToolkit.csproj -p:SingleTargetFramework=net11.0-windows10.0.26100
 
-# Run the unit tests (MSTest on Microsoft.Testing.Platform, net10.0).
-# Collapse GcToolkit.Core to net10.0 so the tests' restore stays workload-free too.
-dotnet test tests/GcToolkit.Core.Tests/GcToolkit.Core.Tests.csproj -p:SingleTargetFramework=net10.0
+# Run the unit tests (MSTest on Microsoft.Testing.Platform, net11.0).
+# Collapse GcToolkit.Core to net11.0 so the tests' restore stays workload-free too.
+dotnet test tests/GcToolkit.Core.Tests/GcToolkit.Core.Tests.csproj -p:SingleTargetFramework=net11.0
 ```
 
 > **Why `-p:SingleTargetFramework=` and not just `-f`?** `GcToolkit` and `GcToolkit.Core`
@@ -109,7 +109,7 @@ and runs zero tests).
 - **XAML formatting is CI-enforced.** Run `dotnet xstyler -c Settings.XamlStyler -r -d ./src` before
   committing XAML, or the **XAML Style Check** workflow fails the PR.
 - **Report Uno divergences upstream.** WinUI is the reference behavior. If during development you find
-  something that's buggy or behaves differently on an Uno target (e.g. `net10.0-desktop`) than on
+  something that's buggy or behaves differently on an Uno target (e.g. `net11.0-desktop`) than on
   WinUI, point it out and offer to file an issue at [`unoplatform/uno`](https://github.com/unoplatform/uno)
   (with a minimal repro and the affected target). Don't open it silently — confirm with the user first.
 

@@ -1,17 +1,17 @@
 # GcToolkit
-GcToolkit is a cross-platform Uno Platform application built with .NET 10.0 that runs on Android, iOS, Desktop, WebAssembly, and WinUI. It provides gctoolkit functionality with lap tracking, history, and customizable interface.
+GcToolkit is a cross-platform Uno Platform application built with .NET 11.0 that runs on Android, iOS, Desktop, WebAssembly, and WinUI. It provides gctoolkit functionality with lap tracking, history, and customizable interface.
 
 Always reference these instructions first and fallback to search or bash commands only when you encounter unexpected information that does not match the info here.
 
 ## Working Effectively
 - Bootstrap, build, and test the repository:
-  - Install .NET 10.0 SDK: `curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0`
+  - Install .NET 11.0 SDK: `curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 11.0`
   - Export PATH: `export PATH="$HOME/.dotnet:$PATH"`
-  - Install uno-check tool: `dotnet tool install --global --version 1.28.3 uno.check`
+  - Install uno-check tool: `dotnet tool install --global --version 1.35.29 uno.check`
   - Install workloads: `~/.dotnet/tools/uno-check --ci --fix --non-interactive --verbose --skip openjdk` -- takes 6-7 minutes. NEVER CANCEL. Set timeout to 15+ minutes.
 - Build commands:
-  - WebAssembly (works): `dotnet build src/GcToolkit/GcToolkit.csproj -f net10.0-browserwasm` -- takes 5 seconds
-  - Desktop (works): `dotnet build src/GcToolkit/GcToolkit.csproj -f net10.0-desktop` -- takes 4 seconds
+  - WebAssembly (works): `dotnet build src/GcToolkit/GcToolkit.csproj -f net11.0-browserwasm` -- takes 5 seconds
+  - Desktop (works): `dotnet build src/GcToolkit/GcToolkit.csproj -f net11.0-desktop` -- takes 4 seconds
   - DO NOT attempt full multi-target build: `dotnet build src/GcToolkit/GcToolkit.csproj` -- FAILS due to network restrictions blocking Android dependencies from dl.google.com
 - No formal unit tests exist in this repository.
 - Code formatting: `dotnet format src/GcToolkit/GcToolkit.csproj` -- the code currently has formatting violations but the command works
@@ -19,7 +19,7 @@ Always reference these instructions first and fallback to search or bash command
 ## Validation
 - Build for specific target frameworks only (WebAssembly or Desktop) to avoid network dependency issues.
 - ALWAYS test the WebAssembly build by running it in browser:
-  - Navigate to: `cd src/GcToolkit/bin/Debug/net10.0-browserwasm/wwwroot`
+  - Navigate to: `cd src/GcToolkit/bin/Debug/net11.0-browserwasm/wwwroot`
   - Start server: `python3 -m http.server 8080`
   - Open: `http://localhost:8080/`
   - Verify the gctoolkit interface loads and displays "00:00:00.00"
@@ -30,19 +30,19 @@ Always reference these instructions first and fallback to search or bash command
 The following are outputs from frequently run commands. Reference them instead of viewing, searching, or running bash commands to save time.
 ````instructions
 # GcToolkit
-GcToolkit is a cross-platform Uno Platform application built with .NET 10.0 that runs on Android, iOS, Desktop, WebAssembly, and WinUI. It demonstrates a typical Uno-based app structure and common build/runtime workflows.
+GcToolkit is a cross-platform Uno Platform application built with .NET 11.0 that runs on Android, iOS, Desktop, WebAssembly, and WinUI. It demonstrates a typical Uno-based app structure and common build/runtime workflows.
 
 Always reference these instructions first. Use command-line checks or CI logs only when behavior differs from what's described here.
 
 ## Working Effectively
 - Bootstrap, build, and test the repository:
-  - Install .NET 10.0 SDK: `curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0`
+  - Install .NET 11.0 SDK: `curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 11.0`
   - Export PATH: `export PATH="$HOME/.dotnet:$PATH"`
-  - Install `uno-check` tool: `dotnet tool install --global --version 1.28.3 uno.check`
+  - Install `uno-check` tool: `dotnet tool install --global --version 1.35.29 uno.check`
   - Install workloads: `~/.dotnet/tools/uno-check --ci --fix --non-interactive --verbose --skip openjdk` -- this may take several minutes. Allow ample time (15+ minutes on slow connections).
 - Build commands (target single frameworks to avoid external dependency/network issues):
-  - WebAssembly: `dotnet build src/GcToolkit/GcToolkit.csproj -f net10.0-browserwasm`
-  - Desktop: `dotnet build src/GcToolkit/GcToolkit.csproj -f net10.0-desktop`
+  - WebAssembly: `dotnet build src/GcToolkit/GcToolkit.csproj -f net11.0-browserwasm`
+  - Desktop: `dotnet build src/GcToolkit/GcToolkit.csproj -f net11.0-desktop`
   - Avoid a full multi-target build in constrained environments: `dotnet build src/GcToolkit/GcToolkit.csproj` may fail if network access to platform SDKs is restricted.
 - Unit tests: this template may not include formal unit tests; add tests under `tests/` if needed.
 - Code formatting: `dotnet format src/GcToolkit/GcToolkit.csproj` and verify with `--verify-no-changes` before committing.
@@ -50,7 +50,7 @@ Always reference these instructions first. Use command-line checks or CI logs on
 ## Validation
 - Prefer building for a single target framework (WebAssembly or Desktop) when validating local changes.
 - To validate WebAssembly output locally:
-  - Navigate to: `cd src/GcToolkit/bin/Debug/net10.0-browserwasm/wwwroot`
+  - Navigate to: `cd src/GcToolkit/bin/Debug/net11.0-browserwasm/wwwroot`
   - Start a simple HTTP server: `python3 -m http.server 8080`
   - Open: `http://localhost:8080/` and confirm the application UI loads without console errors.
 - Desktop builds can be produced locally but may not be runnable in all CI environments.
@@ -86,11 +86,11 @@ src/
 - `.github/workflows/package-windows.yml` - Windows packaging workflow (if present)
 
 ### Target Frameworks
-- `net10.0-windows10.0.26100` - Windows (requires Windows SDK)
-- `net10.0-android` - Android
-- `net10.0-ios` - iOS
-- `net10.0-desktop` - Cross-platform desktop
-- `net10.0-browserwasm` - WebAssembly
+- `net11.0-windows10.0.26100` - Windows (requires Windows SDK)
+- `net11.0-android` - Android
+- `net11.0-ios` - iOS
+- `net11.0-desktop` - Cross-platform desktop
+- `net11.0-browserwasm` - WebAssembly
 
 ### Dependencies (examples commonly found in Uno projects)
 - Uno Platform SDK
@@ -109,7 +109,7 @@ src/
 
 ### Validation Scenarios
 After making code changes, a sensible validation flow is:
-1. Build for WebAssembly: `dotnet build src/GcToolkit/GcToolkit.csproj -f net10.0-browserwasm`
+1. Build for WebAssembly: `dotnet build src/GcToolkit/GcToolkit.csproj -f net11.0-browserwasm`
 2. Serve and open the WebAssembly output in a browser; confirm the app UI loads and key pages render without errors
 3. Check formatting: `dotnet format src/GcToolkit/GcToolkit.csproj --verify-no-changes`
 4. Manually exercise core user flows relevant to the changes (navigation, data loading, settings, persistence)

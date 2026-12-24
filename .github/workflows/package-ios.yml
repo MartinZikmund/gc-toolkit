@@ -13,11 +13,11 @@ on:
 env:
   # App Configuration
   APP_NAME: GcToolkit
-  DOTNET_VERSION: 10.0.x
+  DOTNET_VERSION: 11.0.x
   SOLUTION_FILE: src/GcToolkit.slnx
   PROJECT_PATH: src/GcToolkit
   PROJECT_FILE: src/GcToolkit/GcToolkit.csproj
-  IOS_TARGET_FRAMEWORK: net10.0-ios
+  IOS_TARGET_FRAMEWORK: net11.0-ios
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}

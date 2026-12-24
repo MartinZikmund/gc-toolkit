@@ -5,7 +5,7 @@
 set -euo pipefail
 
 dotnet_root="${DOTNET_ROOT:-$(dirname "$(readlink -f "$(command -v dotnet)")")}"
-tfm="${1:-net10.0}"
+tfm="${1:-net11.0}"
 
 plist=$(ls -d "$dotnet_root"/packs/Microsoft.iOS.Sdk."${tfm}"_*/*/Versions.plist 2>/dev/null | sort -V | tail -1 || true)
 if [[ -z "$plist" ]]; then

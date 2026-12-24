@@ -244,8 +244,8 @@ head-specific capability behind `Is…Supported`).
 ```pwsh
 dotnet test tests/GcToolkit.Core.Tests/GcToolkit.Core.Tests.csproj
 dotnet test tests/GcToolkit.SourceGenerators.Tests/GcToolkit.SourceGenerators.Tests.csproj
-dotnet build src/GcToolkit/GcToolkit.csproj -f net10.0-windows10.0.26100   # WinAppSDK head
-dotnet build src/GcToolkit/GcToolkit.csproj -f net10.0-desktop             # Skia desktop
+dotnet build src/GcToolkit/GcToolkit.csproj -f net11.0-windows10.0.26100   # WinAppSDK head
+dotnet build src/GcToolkit/GcToolkit.csproj -f net11.0-desktop             # Skia desktop
 dotnet xstyler -c Settings.XamlStyler -r -d ./src                          # XAML format (CI-enforced)
 dotnet format src/GcToolkit.slnx                                           # before staging
 ```

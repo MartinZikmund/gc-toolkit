@@ -42,6 +42,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nuget-
 
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
       - name: Install ios workload
         run: dotnet workload install ios --ignore-failed-sources
 
@@ -53,4 +58,4 @@ jobs:
 
       # Full Mono AOT (NO -p:UseInterpreter) — this is the ~17 min build main.yml skips.
       - name: Build iOS head (Release, full AOT)
-        run: dotnet build ${{ env.PROJECT_FILE }} -p:SingleTargetFramework=net10.0-ios -c Release
+        run: dotnet build ${{ env.PROJECT_FILE }} -p:SingleTargetFramework=net11.0-ios -c Release

@@ -4,7 +4,7 @@ using Microsoft.UI.Xaml.Markup;
 namespace GcToolkit.Markup;
 
 [MarkupExtensionReturnType(ReturnType = typeof(string))]
-public sealed class LocalizeExtension : MarkupExtension
+public sealed partial class LocalizeExtension : MarkupExtension
 {
     public string Key { get; set; } = string.Empty;
 

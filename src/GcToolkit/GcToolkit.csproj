@@ -108,4 +108,10 @@
         <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" PrivateAssets="all" />
         <PackageReference Include="Microsoft.Windows.SDK.BuildTools" PrivateAssets="all" />
     </ItemGroup>
+    <!-- Lists built with collection expressions have compiler-generated types, and trimming
+         drops the interfaces WinUI reads them through (CsWinRT1032). Keep the app's own code whole. -->
+    <ItemGroup Condition="'$(IsWinAppSdk)' == 'true'">
+        <TrimmerRootAssembly Include="GcToolkit" />
+        <TrimmerRootAssembly Include="GcToolkit.Core" />
+    </ItemGroup>
 </Project>
